@@ -140,10 +140,13 @@ UTextBlock* UPDHUDWidget::Txt(const FText& Text, int32 Size, const FLinearColor&
 	Font.LetterSpacing = Tracking;
 	Font.OutlineSettings.OutlineSize = 0;
 	Block->SetFont(Font);
+	// Readable over the sunlit facades (reviewer 2026-11-20: "some text's not visible"): a soft dark drop shadow.
+	Block->SetShadowOffset(FVector2D(HudShadowOffset));
+	Block->SetShadowColorAndOpacity(FLinearColor(0.0f, 0.0f, 0.0f, HudShadowOpacity));
 	Block->SetColorAndOpacity(FSlateColor(Colour));
 	// Soft 1-2 px shadow for contrast over the plaza (never an outline or a box).
 	Block->SetShadowOffset(TextShadowOffset);
-	Block->SetShadowColorAndOpacity(FLinearColor(0.0f, 0.0f, 0.0f, TextShadowOpacity));
+	Block->SetShadowColorAndOpacity(FLinearColor(0.0f, 0.0f, 0.0f, HudShadowOpacity));
 	return Block;
 }
 

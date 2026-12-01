@@ -68,6 +68,7 @@ private:
 	void OnWhistle(const FInputActionValue& Value);
 	void OnRestart(const FInputActionValue& Value);
 	bool IsBotDriving() const;
+	bool IsAutoplayRun() const;
 	bool IsActive() const;
 	void Flash(FName Key, bool bSimulated);
 

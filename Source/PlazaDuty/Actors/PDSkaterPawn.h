@@ -50,7 +50,7 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components") TObjectPtr<class UCapsuleComponent> Blocker;
 
 	/** false = the skaters are on foot (runners): no board, the body faces travel and runs on the locomotion clips. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning") bool bRideBoard = false;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning") bool bRideBoard = true;  // reviewer 2026-11-18: "none of the characters are actually skating"
 	/** Body yaw relative to travel when on foot (the Rocketbox mesh faces +Y, so -90 faces +X). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning") float OnFootYaw = -90.0f;
 	/** Contact shadow size when on foot (projection depth, radius, radius). */
@@ -64,6 +64,11 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning") float BoardLift = 6.7f;
 	/** Rider yaw relative to the board (sideways stance). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning") float StanceYaw = 0.0f;
+	/** The board follows the feet each frame (centred between them, length along them), within MaxBoardTurn of travel. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning") bool bBoardFollowsFeet = true;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning") float MaxBoardTurn = 50.0f;
+	float BoardExtraYaw = 0.0f;
+	FVector BoardMeshOrigin = FVector::ZeroVector;  // feet line along the deck (FootQA: feet were 34 deg off, overhanging both sides)
 	/** Ankle bone height above the shoe sole (the rider is lowered until the soles sit on the deck). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning") float AnkleHeight = 9.4f;
 	/** Seconds after spawn when the stance pose is measured. */

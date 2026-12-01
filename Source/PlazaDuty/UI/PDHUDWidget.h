@@ -51,14 +51,14 @@ protected:
 
 	// ---- Palette (art bible) ----
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Palette") FLinearColor TextColour = FLinearColor(0.86f, 0.87f, 0.85f, 0.92f);
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Palette") FLinearColor DimColour = FLinearColor(0.86f, 0.87f, 0.85f, 0.55f);
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Palette") FLinearColor DimColour = FLinearColor(0.86f, 0.87f, 0.85f, 0.8f);
 	/** Safety amber: the guard's own things (bolt, knobs, prompts, legend highlight). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Palette") FLinearColor AccentColour = FLinearColor(0.578f, 0.871f, 0.045f, 1.0f);  // hi-vis safety lime #C8F03C (D25)
 	/** Danger red: wear near the limit, big prop tricks, knocked down, fired. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Palette") FLinearColor DangerColour = FLinearColor(0.78f, 0.07f, 0.08f, 1.0f);
 	/** Chalk blue: the skate lines (matches the lane glow in the world). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Palette") FLinearColor LineColour = FLinearColor(0.16f, 0.55f, 0.69f, 1.0f);
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Palette") FLinearColor ScrimColour = FLinearColor(0.004f, 0.006f, 0.01f, 0.62f);
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Palette") FLinearColor ScrimColour = FLinearColor(0.004f, 0.006f, 0.01f, 0.72f);
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Palette") FLinearColor TrackColour = FLinearColor(1.0f, 1.0f, 1.0f, 0.16f);
 
 	// ---- Type: one OFL family (Barlow), two weights, three sizes ----
@@ -78,6 +78,9 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Type") float EndScale = 1.35f;
 	/** Size multiplier for the condensed display face (Big Shoulders) so it matches the body face's visual size. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Type") float DisplayFaceScale = 1.3f;
+	/** Drop shadow under every HUD text (px offset, opacity) so it reads over bright walls. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Type") float HudShadowOffset = 2.0f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Type") float HudShadowOpacity = 0.85f;
 	/** End card: panel behind the shift report, the full-screen dim under it, and the stat number size. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Palette") FLinearColor EndPanelColour = FLinearColor(0.012f, 0.014f, 0.018f, 0.86f);
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Palette") float EndDimOpacity = 0.55f;

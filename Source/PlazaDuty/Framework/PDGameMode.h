@@ -79,14 +79,14 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning") float ClosingLampBaseIntensity = 160.0f;
 	/** Showcase (-PDShowcase): the shift is compressed to this length (phases and line openings scale with it) and the bot
 	 *  demonstrates props early, so the <= 60 s video reaches Victory from the start screen (D25). */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Showcase") float ShowcaseShiftSeconds = 50.0f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Showcase") float ShowcaseShiftSeconds = 40.0f;  // user 2026-11-20: "make the closing time to 40 seconds. for recording"
 	/** Showcase: the closing clock on screen starts here and runs faster to reach 0:00 when the real shift ends
 	 *  (user, 2026-11-10: "make the close timer 1:30 but complete the autorun in 50 seconds"). */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Showcase") float ShowcaseClockSeconds = 90.0f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Showcase") float ShowcaseClockSeconds = 40.0f;
 	/** Showcase: skaters sent to a freshly converted prop's line. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning|Showcase") int32 ShowcaseNudgedSkaters = 2;
 	/** Opening crew, already rolling during the countdown. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning") int32 StartSkaters = 3;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tuning") int32 StartSkaters = 2;
 
 private:
 	void LoadConfig();

@@ -41,7 +41,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Guard", meta = (ClampMin = "0")) int32 SkatestopperCount = 3;
 
 	// ---- Skaters ----
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Skaters", meta = (ClampMin = "1")) int32 MaxSkaters = 6;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Skaters", meta = (ClampMin = "1")) int32 MaxSkaters = 2;
 	/** A single trick on a converted prop worth at least this much wear calls a friend. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Skaters", meta = (ClampMin = "0")) float FriendTriggerWear = 7.0f;
 	/** Rider bodies (Rocketbox humans on the shared skeleton), assigned in turn. */

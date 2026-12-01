@@ -57,7 +57,8 @@ APDSkaterPawn::APDSkaterPawn()
 
 	Brain = CreateDefaultSubobject<UPDSkaterBrainComponent>(TEXT("Brain"));
 
-	// No default board: the skaters are runners (D24). Set BoardMesh with bRideBoard to bring boards back.
+	// Skateboards are back (reviewer 2026-11-18): the CC-BY board under every rider.
+	BoardMesh = TSoftObjectPtr<UStaticMesh>(FSoftObjectPath(TEXT("/Game/PlazaDuty/Meshes/SM_PD_Skateboard.SM_PD_Skateboard")));
 	ContactShadowMaterial = TSoftObjectPtr<UMaterialInterface>(FSoftObjectPath(TEXT("/Game/PlazaDuty/Materials/MI_PD_Decal_Contact.MI_PD_Decal_Contact")));
 	DefaultRider = TSoftObjectPtr<USkeletalMesh>(FSoftObjectPath(TEXT("/Game/PlazaDuty/Characters/Rocketbox/Male_Adult_01/SK_Male_Adult_01.SK_Male_Adult_01")));
 }
@@ -71,6 +72,7 @@ void APDSkaterPawn::BeginPlay()
 		Board->SetRelativeLocationAndRotation(FVector(0.0f, 0.0f, BoardLift), FRotator(0.0f, BoardYaw, 0.0f));
 		Board->SetRelativeScale3D(FVector(BoardScale));
 		DeckCentre = Board->GetRelativeTransform().TransformPosition(M->GetBounds().Origin);
+		BoardMeshOrigin = FVector(M->GetBounds().Origin.X, M->GetBounds().Origin.Y, 0.0f);
 		if (bMeasureDeck)
 		{
 			// The deck is the board's top surface: stand the rider on the real mesh, not an assumed height.
@@ -131,6 +133,30 @@ void APDSkaterPawn::Tick(float DeltaSeconds)
 			SwayTime += DeltaSeconds;
 			const float S = FMath::Sin(2.0f * PI * SwayRate * SwayTime + SwayPhase);
 			Rider->SetRelativeRotation(FRotator(0.0f, StanceYaw + SwayYaw * S, SwayRoll * FMath::Sin(2.0f * PI * SwayRate * 1.7f * SwayTime + SwayPhase)));
+			if (bBoardFollowsFeet && Board->GetStaticMesh())
+			{
+				// The board sits under both feet: centred between them, its length along the line through them
+				// (user 2026-11-18 screenshots: one foot on the tail, the other off the deck).
+				const FTransform RT = Rider->GetRelativeTransform();
+				const FVector LP = RT.TransformPosition(LCS);
+				const FVector RP = RT.TransformPosition(RCS);
+				FVector Line = (RP - LP).GetSafeNormal2D();
+				if (!Line.IsNearlyZero())
+				{
+					float Extra = FMath::RadiansToDegrees(FMath::Atan2(Line.Y, Line.X));
+					Extra = FRotator::NormalizeAxis(Extra);
+					if (Extra > 90.0f) { Extra -= 180.0f; }
+					if (Extra < -90.0f) { Extra += 180.0f; }
+					BoardExtraYaw = FMath::FInterpTo(BoardExtraYaw, FMath::Clamp(Extra, -MaxBoardTurn, MaxBoardTurn), DeltaSeconds, CentreFollowRate);
+				}
+				const FVector Mid = 0.5f * (LP + RP);
+				const FRotator BoardRot(0.0f, BoardYaw + BoardExtraYaw, 0.0f);
+				const FVector Offset = BoardRot.RotateVector(BoardMeshOrigin * BoardScale);
+				FVector BRel = Board->GetRelativeLocation();
+				BRel.X = FMath::FInterpTo(BRel.X, Mid.X - Offset.X, DeltaSeconds, CentreFollowRate);
+				BRel.Y = FMath::FInterpTo(BRel.Y, Mid.Y - Offset.Y, DeltaSeconds, CentreFollowRate);
+				Board->SetRelativeLocationAndRotation(BRel, BoardRot);
+			}
 		}
 		return;
 	}
